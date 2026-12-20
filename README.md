@@ -4,7 +4,7 @@
 ## 8. Implementation of passing parameters.
 # Ex.No:16
   Implement a C program to read a date in the format DD/MM/YYYY and determine whether the entered date is valid. The program should check the correctness of the day, month, and year, including leap year calculations for February.
-# Date : 
+# Date : 12.11.2026
 # Aim:
  To implement a C program that validates a user-entered date using a function without parameters and without return value, ensuring the correctness of day, month, year, and leap year conditions.
 # Algorithm:
@@ -41,7 +41,51 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+void validateDate() {
+    int dd, mm, yy;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    if (yy >= 1900 && yy <= 9999) {
+        if (mm >= 1 && mm <= 12) {
+            if ((dd >= 1 && dd <= 31) && 
+                (mm == 1 || mm == 3 || mm == 5 || mm == 7 || mm == 8 || mm == 10 || mm == 12)) {
+                printf("Date is valid.\n");
+            }
+            else if ((dd >= 1 && dd <= 30) && 
+                     (mm == 4 || mm == 6 || mm == 9 || mm == 11)) {
+                printf("Date is valid.\n");
+            }
+            else if ((dd >= 1 && dd <= 28) && (mm == 2)) {
+                printf("Date is valid.\n");
+            }
+            else if (dd == 29 && mm == 2 && 
+                     ((yy % 400 == 0) || (yy % 4 == 0 && yy % 100 != 0))) {
+                printf("Date is valid.\n");
+            }
+            else {
+                printf("Date is invalid.\n");
+            }
+        } else {
+            printf("Month is not valid.\n");
+        }
+    } else {
+        printf("Year is not valid.\n");
+    }
+}
+
+int main() {
+    validateDate();
+    return 0;
+}
 # Output:
+<img width="362" height="95" alt="image" src="https://github.com/user-attachments/assets/97c2ddc7-c17e-4699-858a-64a2e224d1f6" />
+<img width="376" height="80" alt="image" src="https://github.com/user-attachments/assets/6bef1a06-9332-4cc6-a56f-6853ea0b59d5" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -50,7 +94,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-4- Module 4 - FoC
 # Ex.No:17
   Develop a C program to read two numbers from the user and determine the maximum and minimum values. Use user-defined functions with arguments and return values—one function to find the maximum (max()) and another to find the minimum (min()).
-# Date : 
+# Date : 12.11.2026
 # Aim:
  To develop a C program that uses functions with parameters and return values to compute and display the maximum and minimum of two user-entered numbers.
 # Algorithm:
@@ -89,7 +133,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+int max(int num1, int num2) {
+    if (num1 > num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+}
+
+int min(int num1, int num2) {
+    if (num1 > num2) {
+        return num2;
+    } else {
+        return num1;
+    }
+}
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum = %d\n", maximum);
+    printf("Minimum = %d\n", minimum);
+
+    return 0;
+}
 # Output:
+<img width="382" height="115" alt="image" src="https://github.com/user-attachments/assets/1451b716-26f3-4c34-a15d-09af9bfc5651" />
+<img width="381" height="112" alt="image" src="https://github.com/user-attachments/assets/c4ab020c-2d5a-49e8-8bb9-c07ec5e67b7e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -98,7 +177,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-4- Module 4 - FoC
 # Ex.No:18
   Develop a C program to convert temperatures between Celsius and Fahrenheit: Convert Celsius to Fahrenheit using a function that returns the converted value. Convert Fahrenheit to Celsius using another function that returns the converted value. Display the results in the main() function.
-# Date : 
+# Date : 12.11.2026
 # Aim:
  To develop a C program that converts temperatures between Celsius and Fahrenheit using functions with return values.
 # Algorithm:
@@ -137,7 +216,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+float celtof();
+float ftocel();
+
+int main() {
+    float fahrenheit, celsius;
+
+    fahrenheit = celtof();
+    printf("Temperature in Fahrenheit: %.2f\n", fahrenheit);
+
+    celsius = ftocel();
+    printf("Temperature in Celsius: %.2f\n", celsius);
+
+    return 0;
+}
+
+float celtof() {
+    float C, F;
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+    F = (C * 9 / 5) + 32;
+    return F;
+}
+
+float ftocel() {
+    float f, celsius;
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+    celsius = (f - 32) * 5 / 9;
+    return celsius;
+}
 # Output:
+<img width="371" height="155" alt="image" src="https://github.com/user-attachments/assets/0821988d-122e-4274-ba28-f037a9692658" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -146,7 +259,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-4- Module 4 - FoC
 # Ex.No:19
   Build a C program to print the elements of a given 4×4 matrix in spiral order starting from the top-left element and moving clockwise,using a user-defined parameterized function without return spiralPrint().
-# Date : 
+# Date : 12.11.2026
 # Aim:
  To build a C program to display the elements of a 2D array in spiral form, traversing the outer elements first and then moving inward in a clockwise direction, using a user-defined parameterized function without return spiralPrint().
 # Algorithm:
@@ -185,7 +298,55 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C]) {
+    int i, k = 0, l = 0;
+
+    while (k < m && l < n) {
+        for (i = l; i < n; ++i) {
+            printf("%d ", a[k][i]);
+        }
+        k++;
+
+        for (i = k; i < m; ++i) {
+            printf("%d ", a[i][n - 1]);
+        }
+        n--;
+
+        if (k < m) {
+            for (i = n - 1; i >= l; --i) {
+                printf("%d ", a[m - 1][i]);
+            }
+            m--;
+        }
+
+        if (l < n) {
+            for (i = m - 1; i >= k; --i) {
+                printf("%d ", a[i][l]);
+            }
+            l++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int a[R][C] = {
+        {1,  2,  3,  4},
+        {5,  6,  7,  8},
+        {9,  10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    spiralPrint(R, C, a);
+    return 0;
+}
 # Output:
+<img width="416" height="75" alt="image" src="https://github.com/user-attachments/assets/c1acc607-18bd-44b9-807f-12c4318193ae" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -194,7 +355,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-4- Module 4 - FoC
 # Ex.No:20
   Build a C program to convert a string such that the first and last characters, as well as the characters before and after each space, are converted to uppercase. Implement this using a user-defined parameterized function without return.
-# Date : 
+# Date : 12.11.2026
 # Aim:
 To build a C program to convert a string as described above, using a user-defined parameterized function without return convertFirstCLastC(char str[]).
 # Algorithm:
@@ -220,7 +381,47 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = strlen(str);
+    int i;
+
+    if (len > 0) {
+        str[0] = toupper(str[0]);
+    }
+
+    for (i = 1; i < len - 1; i++) {
+        if (str[i] == ' ') {
+            str[i - 1] = toupper(str[i - 1]);
+            str[i + 1] = toupper(str[i + 1]);
+        }
+    }
+
+    if (len > 0) {
+        str[len - 1] = toupper(str[len - 1]);
+    }
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    str[strcspn(str, "\n")] = '\0';
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
 # Output:
+<img width="386" height="142" alt="image" src="https://github.com/user-attachments/assets/041305de-5954-4914-9d18-971488b270d2" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
